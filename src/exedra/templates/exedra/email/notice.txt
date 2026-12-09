@@ -1,0 +1,10 @@
+{% autoescape off %}{{ post.name }} has posted in “{{ thread.title }}”:
+
+{{ post.body }}
+
+Read it, and reply, at
+{{ post_url }}
+
+You are emailed because you posted in this thread, or asked to be. To stop:
+{{ unsubscribe_url }}
+{% endautoescape %}

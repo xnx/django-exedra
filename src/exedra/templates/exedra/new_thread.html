@@ -1,0 +1,26 @@
+{% extends "exedra/page.html" %}{% load static %}
+{% block exedra_title %}New thread{% endblock %}
+{% block exedra_content %}
+<link rel="stylesheet" href="{% static 'heckle/heckle.css' %}">
+<link rel="stylesheet" href="{% static 'exedra/exedra.css' %}">
+<div class="exedra">
+  <nav class="exedra-trail" aria-label="Breadcrumb"><a href="{% url 'exedra:index' %}">Forum</a> › <a href="{{ category.get_absolute_url }}">{{ category.name }}</a></nav>
+  <h1>New thread</h1>
+  <p class="exedra-muted">In {{ category.name }}{% if subject %}, about {% if subject_url %}<a href="{{ subject_url }}">{{ subject }}</a>{% else %}{{ subject }}{% endif %}{% endif %}.</p>
+  <form method="post" class="heckle heckle-form" novalidate>
+    {% csrf_token %}
+    {% if about %}<input type="hidden" name="about" value="{{ about }}">{% endif %}
+    {% for error in form.non_field_errors %}<p class="heckle-error" role="alert">{{ error }}</p>{% endfor %}
+    {% for field in form %}
+    <p class="heckle-field">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<span class="heckle-help">{{ field.help_text }}</span>{% endif %}
+      {% for error in field.errors %}<span class="heckle-error" role="alert">{{ error }}</span>{% endfor %}
+    </p>
+    {% endfor %}
+    <p class="heckle-help">A post may wait for a moderator's approval.</p>
+    <button type="submit" class="heckle-button">Start the thread</button>
+  </form>
+</div>
+{% endblock %}

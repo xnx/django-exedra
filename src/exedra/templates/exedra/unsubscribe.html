@@ -1,0 +1,15 @@
+{% extends "exedra/page.html" %}{% load static %}
+{% block exedra_title %}Emails about a thread{% endblock %}
+{% block exedra_content %}
+<link rel="stylesheet" href="{% static 'exedra/exedra.css' %}">
+<div class="exedra">
+  <h1>Emails about a thread</h1>
+  {% if invalid %}<p>This link is not valid.</p>
+  {% elif done %}<p>You will no longer be emailed about new posts in <a href="{{ thread.url }}">{{ thread.title }}</a>.</p>
+  {% elif gone %}<p>You are not emailed about this thread.</p>
+  {% else %}
+  <p>Stop the emails about new posts in <a href="{{ thread.url }}">{{ thread.title }}</a>?</p>
+  <form method="post"><button type="submit" class="exedra-button">Unsubscribe</button></form>
+  {% endif %}
+</div>
+{% endblock %}

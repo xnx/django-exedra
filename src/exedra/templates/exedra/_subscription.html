@@ -1,0 +1,8 @@
+{% comment %}The button that subscribes the user to a thread's emails, or stops them (`subscribed`).{% endcomment %}{% if user.is_authenticated %}
+<form method="post" action="{% url 'exedra:subscription' thread.pk %}" class="exedra-subscription">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  {% if subscribed %}<span class="exedra-muted">You are emailed about new posts.</span> <button type="submit" class="exedra-link">Stop</button>
+  {% else %}<input type="hidden" name="subscribe" value="1"><button type="submit" class="exedra-link">Email me about new posts</button>{% endif %}
+</form>
+{% endif %}

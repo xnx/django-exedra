@@ -1,0 +1,25 @@
+/* django-exedra. Colours are custom properties, which a site can set on .exedra:
+ * --exedra-ink, -muted, -line, -accent and -accent-on. The posts are drawn with
+ * django-heckle's stylesheet and its properties. */
+.exedra {
+  --ex-ink: var(--exedra-ink, currentColor);
+  --ex-muted: var(--exedra-muted, color-mix(in srgb, currentColor 70%, transparent));
+  --ex-line: var(--exedra-line, color-mix(in srgb, currentColor 25%, transparent));
+  --ex-accent: var(--exedra-accent, light-dark(#1d4ed8, #93c5fd));
+  --ex-accent-on: var(--exedra-accent-on, light-dark(#ffffff, #0b1220));
+  color: var(--ex-ink);
+  line-height: 1.55;
+}
+.exedra h1 { font-size: 1.75rem; font-weight: 700; margin: 0.25rem 0 1rem; }
+.exedra a { color: var(--ex-accent); }
+.exedra-trail { font-size: 0.875rem; color: var(--ex-muted); }
+.exedra-muted { color: var(--ex-muted); font-size: 0.875rem; margin: 0.25rem 0 0; }
+.exedra-list { list-style: none; margin: 1rem 0; padding: 0; border-bottom: 1px solid var(--ex-line); }
+.exedra-item { padding: 0.75rem 0; border-top: 1px solid var(--ex-line); }
+.exedra-item-title { font-size: 1.0625rem; font-weight: 600; margin: 0; }
+.exedra-item p { margin: 0.25rem 0 0; }
+.exedra-tag { display: inline-block; padding: 0 0.5rem; border: 1px solid var(--ex-line); border-radius: 999px; font-size: 0.75rem; font-weight: 500; color: var(--ex-muted); vertical-align: middle; }
+.exedra-button { display: inline-block; padding: 0.5rem 1.25rem; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; border-radius: 0.375rem; border: 1px solid var(--ex-accent); background: var(--ex-accent); color: var(--ex-accent-on) !important; }
+.exedra-link { padding: 0; font: inherit; font-size: 0.875rem; color: var(--ex-accent); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.exedra-subscription { margin: 0.5rem 0 1rem; }
+.exedra-pager { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }

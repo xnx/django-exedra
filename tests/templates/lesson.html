@@ -1,0 +1,6 @@
+{% load exedra_tags heckle_tags %}<h1>{{ lesson.title }}</h1>
+{% exedra_general_thread lesson as thread %}
+{% if thread %}<h2>Discussion</h2>{% heckle_comments thread template="exedra/posts.html" %}{% endif %}
+{% exedra_threads lesson as threads %}
+{% if threads %}<h3>Other threads</h3>{% include "exedra/_threads.html" %}{% endif %}
+<a class="new-thread" href="{% exedra_new_thread_url lesson %}">Start a thread about this lesson</a>

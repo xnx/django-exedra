@@ -1,0 +1,10 @@
+{% comment %}A thread's posts and the form for a new one: drawn by {% heckle_comments thread template="exedra/posts.html" %}, with heckle's context. It has no heading, which the page gives.{% endcomment %}{% load static %}<link rel="stylesheet" href="{% static 'heckle/heckle.css' %}">
+<section class="heckle exedra-posts" id="comments" aria-label="Posts">
+  {% if posted == "pending" %}<p class="heckle-notice" role="status">Thank you: your post will appear once it has been approved.</p>
+  {% elif posted == "approved" %}<p class="heckle-notice" role="status">Your post has been published.</p>{% endif %}
+  {% if comments %}<ol class="heckle-list">{% for comment in comments %}{% include "heckle/_comment.html" %}{% endfor %}</ol>
+  {% else %}<p class="heckle-muted">No posts yet.</p>{% endif %}
+  {% if not open %}<p class="heckle-muted">This thread is locked.</p>
+  {% elif need_login and not user %}<p class="heckle-muted" id="heckle-form"><a href="{{ login_url }}">Log in</a> to post.</p>
+  {% else %}{% include "exedra/_form.html" %}{% endif %}
+</section>

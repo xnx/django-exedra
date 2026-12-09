@@ -1,0 +1,17 @@
+{% comment %}The page that the forum's pages extend. This default is a page of its own; a site overrides this template to put them inside its own pages, filling its blocks with these two:
+
+  {% extends "base.html" %}
+  {% block title %}{% block exedra_title %}{% endblock %}{% endblock %}
+  {% block content %}{% block exedra_content %}{% endblock %}{% endblock %}
+{% endcomment %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block exedra_title %}Forum{% endblock %}</title>
+  <style>:root { color-scheme: light dark; } body { max-width: 48rem; margin: 0 auto; padding: 1.5rem 1rem; font-family: system-ui, sans-serif; }</style>
+</head>
+<body>
+{% block exedra_content %}{% endblock %}
+</body>
+</html>

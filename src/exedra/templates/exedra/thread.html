@@ -1,0 +1,12 @@
+{% extends "exedra/page.html" %}{% load static heckle_tags %}
+{% block exedra_title %}{{ thread.title }}{% endblock %}
+{% block exedra_content %}
+<link rel="stylesheet" href="{% static 'exedra/exedra.css' %}">
+<div class="exedra">
+  <nav class="exedra-trail" aria-label="Breadcrumb"><a href="{% url 'exedra:index' %}">Forum</a> › <a href="{{ category.get_absolute_url }}">{{ category.name }}</a></nav>
+  <h1>{{ thread.title }}</h1>
+  {% if subject %}<p class="exedra-muted">About {% if subject_url %}<a href="{{ subject_url }}">{{ subject }}</a>{% else %}{{ subject }}{% endif %}</p>{% endif %}
+  {% include "exedra/_subscription.html" %}
+  {% heckle_comments thread template="exedra/posts.html" %}
+</div>
+{% endblock %}

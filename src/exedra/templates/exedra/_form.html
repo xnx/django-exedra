@@ -1,0 +1,15 @@
+<form class="heckle-form" id="heckle-form" method="post" action="{{ action }}" novalidate>
+  {% csrf_token %}
+  <h3>{% if quoted %}Quote {{ quoted.name }} <a class="heckle-muted" href="{{ path }}#heckle-form">(cancel)</a>{% elif comments %}Reply{% else %}Start the discussion{% endif %}</h3>
+  {% if poster %}<p class="heckle-help">Posting as {{ poster }}.</p>{% endif %}
+  {% for error in form.non_field_errors %}<p class="heckle-error" role="alert">{{ error }}</p>{% endfor %}
+  {{ form.target }}{{ form.parent }}{{ form.issued }}
+  <div class="heckle-honeypot" aria-hidden="true"><label for="{{ form.website.id_for_label }}">{{ form.website.label }}</label>{{ form.website }}</div>
+  <p class="heckle-field">
+    <label for="{{ form.body.id_for_label }}">Post</label>
+    {{ form.body }}
+    <span class="heckle-help">Markdown, with code between ``` lines. A post may wait for a moderator's approval.</span>
+    {% for error in form.body.errors %}<span class="heckle-error" role="alert">{{ error }}</span>{% endfor %}
+  </p>
+  <button type="submit" class="heckle-button">Post</button>
+</form>

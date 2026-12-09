@@ -1,0 +1,19 @@
+{% extends "exedra/page.html" %}{% load static %}
+{% block exedra_title %}{{ category.name }}{% endblock %}
+{% block exedra_content %}
+<link rel="stylesheet" href="{% static 'exedra/exedra.css' %}">
+<div class="exedra">
+  <nav class="exedra-trail" aria-label="Breadcrumb"><a href="{% url 'exedra:index' %}">Forum</a></nav>
+  <h1>{{ category.name }}</h1>
+  {% if category.description %}<p>{{ category.description }}</p>{% endif %}
+  <p><a class="exedra-button" href="{% url 'exedra:new' category.slug %}">Start a thread</a></p>
+  {% if threads %}{% include "exedra/_threads.html" %}{% else %}<p class="exedra-muted">No threads yet.</p>{% endif %}
+  {% if page_obj.paginator.num_pages > 1 %}
+  <nav class="exedra-pager" aria-label="Pages of threads">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">&larr; Newer</a>{% endif %}
+    <span class="exedra-muted">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Older &rarr;</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}
