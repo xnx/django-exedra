@@ -1,6 +1,6 @@
 [project]
 name = "django-exedra"
-version = "0.1.1"
+version = "0.2.0"
 description = "A forum for Django sites, built on django-heckle: categories, which may be kept to a group, threads about any object, flat replies with quoting, moderation and email notifications."
 readme = "README.md"
 license = "BSD-3-Clause"

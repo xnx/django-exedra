@@ -11,7 +11,7 @@ from django.urls import reverse
 from heckle.models import Comment
 
 from .conf import setting, site_url
-from .models import Notice, Subscription
+from .models import Notice, Reader, Subscription
 
 SALT = "exedra.unsubscribe"
 logger = logging.getLogger(__name__)
@@ -46,10 +46,17 @@ def notify(post, thread, request=None):
         .exclude(user_id=post.user_id)
         .select_related("user")
     )
+    silent = set(
+        Reader.objects.filter(
+            user__in=subscriptions.values("user"), emails=False
+        ).values_list("user_id", flat=True)
+    )
     messages = []
     for subscription in subscriptions:
         user = subscription.user
         if not user.is_active or not user.email or not thread.is_visible_to(user):
+            continue
+        if user.pk in silent:
             continue
         unsubscribe_url = base + reverse(
             "exedra:unsubscribe", args=[unsubscribe_token(subscription)]
@@ -59,6 +66,7 @@ def notify(post, thread, request=None):
             "thread": thread,
             "post_url": f"{base}{thread.get_absolute_url()}#comment-{post.pk}",
             "unsubscribe_url": unsubscribe_url,
+            "subscriptions_url": base + reverse("exedra:subscriptions"),
         }
         messages.append(
             EmailMessage(

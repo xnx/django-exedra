@@ -7,7 +7,7 @@ from django.dispatch import receiver
 from heckle.signals import comment_moderated, comment_posted
 
 from . import notifications
-from .models import Subscription, Thread
+from .models import Reader, Subscription, Thread
 
 
 def thread_of(post):
@@ -21,7 +21,12 @@ def post_posted(sender, comment, request=None, **kwargs):
     thread = thread_of(comment)
     if thread is None:
         return
-    if comment.user_id:
+    if (
+        comment.user_id
+        and not Reader.objects.filter(
+            user_id=comment.user_id, subscribe_when_posting=False
+        ).exists()
+    ):
         Subscription.objects.get_or_create(user_id=comment.user_id, thread=thread)
     thread.update_counts()
     notifications.notify(comment, thread, request)

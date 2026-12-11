@@ -1,7 +1,7 @@
-{% comment %}A list of threads (`threads`), each with its count of posts and the date of the latest.{% endcomment %}<ul class="exedra-list">
+{% comment %}A list of threads (`threads`), each with its count of posts and the date of the latest, and New if it has posts new to the reader (`is_new`).{% endcomment %}<ul class="exedra-list">
   {% for thread in threads %}
   <li class="exedra-item">
-    <a class="exedra-item-title" href="{{ thread.url }}">{{ thread.title }}</a>{% if thread.pinned %} <span class="exedra-tag">Pinned</span>{% endif %}{% if thread.locked %} <span class="exedra-tag">Locked</span>{% endif %}
+    <a class="exedra-item-title" href="{{ thread.url }}">{{ thread.title }}</a>{% if thread.is_new %} <span class="exedra-tag exedra-new">New</span>{% endif %}{% if thread.pinned %} <span class="exedra-tag">Pinned</span>{% endif %}{% if thread.locked %} <span class="exedra-tag">Locked</span>{% endif %}
     <p class="exedra-muted">{{ thread.post_count }} post{{ thread.post_count|pluralize }}{% if thread.last_post_at %} · latest <time datetime="{{ thread.last_post_at|date:'c' }}">{{ thread.last_post_at|date:"j F Y" }}</time>{% endif %}</p>
   </li>
   {% endfor %}

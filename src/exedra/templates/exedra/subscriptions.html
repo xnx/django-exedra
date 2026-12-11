@@ -1,0 +1,39 @@
+{% extends "exedra/page.html" %}{% load static %}
+{% block exedra_title %}Your subscriptions{% endblock %}
+{% block exedra_content %}
+<link rel="stylesheet" href="{% static 'exedra/exedra.css' %}">
+<div class="exedra">
+  <nav class="exedra-trail" aria-label="Breadcrumb"><a href="{% url 'exedra:index' %}">Forum</a></nav>
+  <h1>Your subscriptions</h1>
+  {% if done %}<p class="exedra-notice" role="status">{{ done }}</p>{% endif %}
+  <form method="post" class="exedra-settings">
+    {% csrf_token %}
+    <p><label><input type="checkbox" name="emails" value="1"{% if reader.emails %} checked{% endif %}> Email me about new posts in the threads I am subscribed to</label></p>
+    <p><label><input type="checkbox" name="subscribe" value="1"{% if reader.subscribe_when_posting %} checked{% endif %}> Subscribe me to each thread I post in</label></p>
+    <p><button type="submit" class="exedra-button">Save</button></p>
+  </form>
+  <h2 class="exedra-heading">Threads</h2>
+  {% if threads %}
+  <ul class="exedra-list">
+    {% for thread in threads %}
+    <li class="exedra-item exedra-subscribed">
+      <a class="exedra-item-title" href="{{ thread.url }}">{{ thread.title }}</a>{% if thread.is_new %} <span class="exedra-tag exedra-new">New</span>{% endif %}
+      <p class="exedra-muted">In {{ thread.category.name }}{% if thread.last_post_at %} · latest post <time datetime="{{ thread.last_post_at|date:'c' }}">{{ thread.last_post_at|date:"j F Y" }}</time>{% endif %}</p>
+      <form method="post" action="{% url 'exedra:subscription' thread.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" class="exedra-link">Stop<span class="exedra-sr"> the emails about {{ thread.title }}</span></button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="stop-all">
+    <button type="submit" class="exedra-link">Stop them all</button>
+  </form>
+  {% else %}
+  <p class="exedra-muted">You are not subscribed to any thread. Posting in a thread subscribes you to it{% if not reader.subscribe_when_posting %}, if the setting above is on{% endif %}, as does the button on a thread's page.</p>
+  {% endif %}
+</div>
+{% endblock %}

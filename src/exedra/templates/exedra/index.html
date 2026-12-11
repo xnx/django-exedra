@@ -4,13 +4,20 @@
 <link rel="stylesheet" href="{% static 'exedra/exedra.css' %}">
 <div class="exedra">
   <h1>Forum</h1>
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'exedra:read' %}" class="exedra-actions">
+    {% csrf_token %}
+    <a href="{% url 'exedra:subscriptions' %}">Your subscriptions</a>
+    <button type="submit" class="exedra-link">Mark all as read</button>
+  </form>
+  {% endif %}
   {% if categories %}
   <ul class="exedra-list">
     {% for category in categories %}
     <li class="exedra-item">
       <h2 class="exedra-item-title"><a href="{{ category.get_absolute_url }}">{{ category.name }}</a>{% if category.group %} <span class="exedra-tag">{{ category.group.name }} only</span>{% endif %}</h2>
       {% if category.description %}<p>{{ category.description }}</p>{% endif %}
-      <p class="exedra-muted">{{ category.thread_count }} thread{{ category.thread_count|pluralize }}{% if category.latest %} · latest post <time datetime="{{ category.latest|date:'c' }}">{{ category.latest|date:"j F Y" }}</time>{% endif %}</p>
+      <p class="exedra-muted">{{ category.thread_count }} thread{{ category.thread_count|pluralize }}{% if category.latest %} · latest post <time datetime="{{ category.latest|date:'c' }}">{{ category.latest|date:"j F Y" }}</time>{% endif %}{% if category.new_count %} · <strong class="exedra-new-count">{{ category.new_count }} with new posts</strong>{% endif %}</p>
     </li>
     {% endfor %}
   </ul>

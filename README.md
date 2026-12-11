@@ -71,9 +71,13 @@ A thread is an object that heckle takes comments on only from logged-in users (`
 
 ## Notifications
 
-A user who posts in a thread is subscribed to it, and is emailed about each post approved in it after that, with a link to the post. A button on the thread's page subscribes a user or stops the emails. Each email carries a signed link to unsubscribe, which also goes in its `List-Unsubscribe` header, so that a mail client can offer it as one click. The link opens a page with a button, rather than unsubscribing at once, so that a mail scanner that follows links unsubscribes nobody. Nobody is emailed about their own post, nor about a thread in a category that they can no longer read, and each post is announced once, however often its status changes.
+A user who posts in a thread is subscribed to it, and is emailed about each post approved in it after that, with a link to the post. A button on the thread's page subscribes a user or stops the emails. The page *Your subscriptions* (`/forum/subscriptions/`, linked from the forum's index and from each email) lists the threads a user is subscribed to, each with a button to stop, and one to stop them all; and it switches off all the emails at once, or subscribing to each thread the user posts in. Each email carries a signed link to unsubscribe, which also goes in its `List-Unsubscribe` header, so that a mail client can offer it as one click. The link opens a page with a button, rather than unsubscribing at once, so that a mail scanner that follows links unsubscribes nobody. Nobody is emailed about their own post, nor about a thread in a category that they can no longer read, and each post is announced once, however often its status changes.
 
 The emails are sent while the post is approved (in the request), one to each subscriber. Their links need the site's address: `EXEDRA_SITE_URL`, else Wagtail's `WAGTAILADMIN_BASE_URL`. Without either, a post approved in an admin is announced to nobody, and a warning is logged.
+
+## Unread posts
+
+The forum shows each logged-in user what is new to them: the posts approved in a thread since they last read it, which is whenever a page shows them its posts (the thread's own page, or its subject's). A category's list marks each thread with new posts *New*, the forum's index counts them in each category, and a thread's posts begin with a notice of how many are new, with a link to the first. A user's own posts are never new to them. Nothing posted before a user joined the site counts as new, so that a new member does not find the whole forum unread, and *Mark all as read* on the index makes everything up to then read. Each post is drawn by `heckle/_comment.html` with `new` true if it is new to the reader, which a site's copy of that template can show.
 
 ## Settings
 
@@ -85,7 +89,7 @@ The emails are sent while the post is approved (in the request), one to each sub
 | `EXEDRA_FROM_EMAIL` | `""` | The address emails are sent from; `DEFAULT_FROM_EMAIL` if empty |
 | `EXEDRA_THREADS_PER_PAGE` | `25` | The threads on each page of a category |
 
-A category's slug cannot be `new`, `subscription` or `unsubscribe`, which are paths of the forum's own.
+A category's slug cannot be `new`, `read`, `subscription`, `subscriptions` or `unsubscribe`, which are paths of the forum's own.
 
 ## Templates and styles
 
@@ -97,7 +101,7 @@ The forum's pages extend `exedra/page.html`, which by default is a page of its o
 {% block content %}{% block exedra_content %}{% endblock %}{% endblock %}
 ```
 
-The pages are `exedra/index.html`, `category.html`, `thread.html`, `new_thread.html` and `unsubscribe.html`; a list of threads is `exedra/_threads.html`, the button for a thread's emails `exedra/_subscription.html`, a thread's posts `exedra/posts.html` (with heckle's context, and no heading, which the page gives) and the form for a post `exedra/_form.html`. The email is `exedra/email/notice.txt`. Any of these can be overridden.
+The pages are `exedra/index.html`, `category.html`, `thread.html`, `new_thread.html`, `subscriptions.html` and `unsubscribe.html`; a list of threads is `exedra/_threads.html`, the button for a thread's emails `exedra/_subscription.html`, a thread's posts `exedra/posts.html` (with heckle's context, and no heading, which the page gives) and the form for a post `exedra/_form.html`. The email is `exedra/email/notice.txt`. Any of these can be overridden.
 
 The posts are drawn with heckle's stylesheet. The forum's own has no dependence on a CSS framework, and its colours follow the page's text colour and `color-scheme`, unless the site sets these custom properties on `.exedra`: `--exedra-ink`, `--exedra-muted`, `--exedra-line`, `--exedra-accent` and `--exedra-accent-on`.
 

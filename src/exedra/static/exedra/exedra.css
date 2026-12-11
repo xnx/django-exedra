@@ -23,3 +23,11 @@
 .exedra-link { padding: 0; font: inherit; font-size: 0.875rem; color: var(--ex-accent); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .exedra-subscription { margin: 0.5rem 0 1rem; }
 .exedra-pager { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
+.exedra-tag.exedra-new { border-color: var(--ex-accent); color: var(--ex-accent); font-weight: 600; }
+.exedra-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: baseline; margin: -0.5rem 0 1rem; font-size: 0.875rem; }
+.exedra-actions a, .exedra-actions .exedra-link { text-decoration: none; }
+.exedra-notice { padding: 0.5rem 0.75rem; border: 1px solid var(--ex-line); border-left: 4px solid var(--ex-accent); border-radius: 0.375rem; }
+.exedra-heading { font-size: 1.25rem; font-weight: 700; margin: 2rem 0 0.5rem; }
+.exedra-settings label { display: flex; gap: 0.5rem; align-items: baseline; }
+.exedra-subscribed form { display: inline; }
+.exedra-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

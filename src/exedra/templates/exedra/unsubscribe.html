@@ -5,7 +5,7 @@
 <div class="exedra">
   <h1>Emails about a thread</h1>
   {% if invalid %}<p>This link is not valid.</p>
-  {% elif done %}<p>You will no longer be emailed about new posts in <a href="{{ thread.url }}">{{ thread.title }}</a>.</p>
+  {% elif done %}<p>You will no longer be emailed about new posts in <a href="{{ thread.url }}">{{ thread.title }}</a>. <a href="{% url 'exedra:subscriptions' %}">All your subscriptions</a> (after logging in).</p>
   {% elif gone %}<p>You are not emailed about this thread.</p>
   {% else %}
   <p>Stop the emails about new posts in <a href="{{ thread.url }}">{{ thread.title }}</a>?</p>

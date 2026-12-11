@@ -16,7 +16,7 @@ from heckle.models import Comment
 from . import conf
 
 # The forum's own paths (urls.py), which no category's slug may be.
-RESERVED_SLUGS = {"new", "subscription", "unsubscribe"}
+RESERVED_SLUGS = {"new", "read", "subscription", "subscriptions", "unsubscribe"}
 
 
 def _subject_filter(obj, prefix="subject"):
@@ -266,3 +266,53 @@ class Notice(models.Model):
 
     def __str__(self):
         return f"Notice of {self.post_id}"
+
+
+class Reader(models.Model):
+    """A user's settings in the forum, and when they last marked everything as read.
+    A user without one has the defaults."""
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="exedra_reader"
+    )
+    emails = models.BooleanField(
+        default=True,
+        help_text="Emailed about new posts in the threads they are subscribed to.",
+    )
+    subscribe_when_posting = models.BooleanField(
+        default=True, help_text="Subscribed to each thread they post in."
+    )
+    all_read_at = models.DateTimeField(null=True, blank=True, editable=False)
+
+    def __str__(self):
+        return str(self.user)
+
+    @classmethod
+    def of(cls, user):
+        """The user's settings, made with the defaults if they have none."""
+        reader, _ = cls.objects.get_or_create(user=user)
+        return reader
+
+
+class ReadMark(models.Model):
+    """When a user last read a thread, after which its posts are new to them."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="exedra_read_marks",
+    )
+    thread = models.ForeignKey(
+        Thread, on_delete=models.CASCADE, related_name="read_marks"
+    )
+    read_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "thread"], name="exedra_one_read_mark"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user} read {self.thread}"
