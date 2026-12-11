@@ -7,4 +7,7 @@ Read it, and reply, at
 
 You are emailed because you posted in this thread, or asked to be. To stop:
 {{ unsubscribe_url }}
+
+All your subscriptions, and the emails for them all:
+{{ subscriptions_url }}
 {% endautoescape %}

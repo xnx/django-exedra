@@ -3,7 +3,7 @@ and threads to Wagtail's admin too.) Posts are moderated as heckle's comments.""
 
 from django.contrib import admin
 
-from .models import Category, Subscription, Thread
+from .models import Category, Reader, Subscription, Thread
 
 
 @admin.register(Category)
@@ -42,3 +42,10 @@ class SubscriptionAdmin(admin.ModelAdmin):
     list_display = ["user", "thread", "created"]
     search_fields = ["user__username", "thread__title"]
     raw_id_fields = ["user", "thread"]
+
+
+@admin.register(Reader)
+class ReaderAdmin(admin.ModelAdmin):
+    list_display = ["user", "emails", "subscribe_when_posting", "all_read_at"]
+    search_fields = ["user__username"]
+    raw_id_fields = ["user"]

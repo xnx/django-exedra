@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (11 December 2026)
+
+- Unread posts: threads with posts new to a logged-in user are marked *New* in their category and counted on the index, and a thread's new posts are announced, with a link to the first, until the user has read them (new models `Reader` and `ReadMark`; migrate). Nothing from before a user joined counts as new; *Mark all as read* on the index.
+- *Your subscriptions* (`/forum/subscriptions/`): the threads a user is subscribed to, with buttons to stop one or all, and settings to stop all the emails or not to be subscribed to the threads they post in. Each email links to it.
+- `read` and `subscriptions` are no longer allowed as a category's slug.
+
 ## 0.1.1 (11 December 2026)
 
 - Works with django-heckle 0.3 as well as 0.2 (which 0.1.0 required), so that posts can contain maths (`HECKLE_MATHS`).

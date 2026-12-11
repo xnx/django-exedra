@@ -17,15 +17,15 @@ from heckle.moderation import notify_moderators, trusted
 from heckle.rendering import link_count
 from heckle.rendering import render as render_markdown
 
-from . import conf, notifications
+from . import conf, notifications, reading
 from .forms import ThreadForm, load_subject
-from .models import Category, Subscription, Thread
+from .models import Category, Reader, Subscription, Thread
 
 
 def index(request):
     """The categories that the visitor may read."""
     listed = Q(threads__post_count__gt=0)
-    categories = (
+    categories = list(
         Category.objects.visible_to(request.user)
         .select_related("group")
         .annotate(
@@ -33,6 +33,9 @@ def index(request):
             latest=Max("threads__last_post_at"),
         )
     )
+    new = reading.new_by_category(request.user, categories)
+    for category in categories:
+        category.new_count = new.get(category.pk, 0)
     return render(request, "exedra/index.html", {"categories": categories})
 
 
@@ -45,7 +48,11 @@ def category(request, slug):
     return render(
         request,
         "exedra/category.html",
-        {"category": category, "page_obj": page, "threads": page.object_list},
+        {
+            "category": category,
+            "page_obj": page,
+            "threads": reading.mark_new(page.object_list, request.user),
+        },
     )
 
 
@@ -187,4 +194,49 @@ def unsubscribe(request, token):
         request,
         "exedra/unsubscribe.html",
         {"thread": thread, "done": done, "gone": subscription is None},
+    )
+
+
+@login_required
+@require_POST
+def mark_all_read(request):
+    """Mark every thread as read, and go back to the forum."""
+    reading.mark_all_read(request.user)
+    return redirect("exedra:index")
+
+
+@login_required
+def subscriptions(request):
+    """The threads the user is subscribed to, each with a button to stop (by the
+    thread's own subscription button); the emails, and subscribing to the threads
+    they post in, switched on or off; and stopping them all at once."""
+    reader = Reader.objects.filter(user=request.user).first() or Reader(
+        user=request.user
+    )
+    done = ""
+    if request.method == "POST":
+        if request.POST.get("action") == "stop-all":
+            request.user.exedra_subscriptions.all().delete()
+            done = "You are no longer subscribed to any thread."
+        else:
+            reader.emails = bool(request.POST.get("emails"))
+            reader.subscribe_when_posting = bool(request.POST.get("subscribe"))
+            reader.save()
+            done = "Your settings are saved."
+    followed = request.user.exedra_subscriptions.select_related(
+        "thread__category"
+    ).order_by("-thread__last_post_at", "-created")
+    followed = list(followed)
+    visible = set(
+        Thread.objects.visible_to(request.user)
+        .filter(pk__in=[s.thread_id for s in followed])
+        .values_list("pk", flat=True)
+    )
+    threads = reading.mark_new(
+        [s.thread for s in followed if s.thread_id in visible], request.user
+    )
+    return render(
+        request,
+        "exedra/subscriptions.html",
+        {"reader": reader, "threads": threads, "done": done},
     )
