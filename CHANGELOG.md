@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (11 December 2026)
+
+- Works with django-heckle 0.4 too: a post's page shows heckle's form for reporting it, and the notices after a report.
+
 ## 0.2.0 (11 December 2026)
 
 - Unread posts: threads with posts new to a logged-in user are marked *New* in their category and counted on the index, and a thread's new posts are announced, with a link to the first, until the user has read them (new models `Reader` and `ReadMark`; migrate). Nothing from before a user joined counts as new; *Mark all as read* on the index.

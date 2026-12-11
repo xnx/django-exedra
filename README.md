@@ -4,7 +4,7 @@ The django-exedra package adds a forum to a Django site, for discussion among th
 
 The posts are comments of [django-heckle](https://github.com/xnx/django-heckle), so that they are written in the same cleaned Markdown, moderated in the same queue (with the same emails to the moderators) and drawn with the same pictures of their authors as the site's other comments. The name comes from the *exedra* of Greek and Roman architecture: a semicircular recess with seats, open to a colonnade, in which philosophers met to talk.
 
-The package needs Python 3.12 or later, Django 5.2 or later and django-heckle 0.2 or 0.3, and works with or without Wagtail. With django-heckle 0.3 and `HECKLE_MATHS`, maths in posts is kept for the site to typeset. It runs on https://scipython.com.
+The package needs Python 3.12 or later, Django 5.2 or later and django-heckle 0.2 to 0.4, and works with or without Wagtail. With django-heckle 0.3 and `HECKLE_MATHS`, maths in posts is kept for the site to typeset; with 0.4, members can report posts to the moderators, and posts can carry badges (`HECKLE_BADGES`). It runs on https://scipython.com.
 
 ## Installation
 

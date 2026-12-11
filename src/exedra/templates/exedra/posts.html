@@ -1,10 +1,13 @@
 {% comment %}A thread's posts and the form for a new one: drawn by {% heckle_comments thread template="exedra/posts.html" %}, with heckle's context. It has no heading, which the page gives. Each post is drawn by heckle/_comment.html, with `new` true if it is new to the reader, who has now read the thread.{% endcomment %}{% load static exedra_tags %}{% exedra_reading comments as reading %}<link rel="stylesheet" href="{% static 'heckle/heckle.css' %}">
 <section class="heckle exedra-posts" id="comments" aria-label="Posts">
   {% if posted == "pending" %}<p class="heckle-notice" role="status">Thank you: your post will appear once it has been approved.</p>
-  {% elif posted == "approved" %}<p class="heckle-notice" role="status">Your post has been published.</p>{% endif %}
+  {% elif posted == "approved" %}<p class="heckle-notice" role="status">Your post has been published.</p>
+  {% elif posted == "reported" %}<p class="heckle-notice" role="status">Thank you: the moderators have been told.</p>
+  {% elif posted == "already-reported" %}<p class="heckle-notice" role="status">You have reported that post already.</p>{% endif %}
   {% if reading.new %}<p class="heckle-notice exedra-new-notice">{% with count=reading.new|length %}{{ count }} new post{{ count|pluralize }} since your last visit: <a href="#comment-{{ reading.first }}">go to {% if count == 1 %}it{% else %}the first{% endif %}</a>.{% endwith %}</p>{% endif %}
   {% if comments %}<ol class="heckle-list">{% for comment in comments %}{% if comment.pk in reading.new %}{% include "heckle/_comment.html" with new=True %}{% else %}{% include "heckle/_comment.html" with new=False %}{% endif %}{% endfor %}</ol>
   {% else %}<p class="heckle-muted">No posts yet.</p>{% endif %}
+  {% if reporting %}{% include "heckle/_report.html" %}{% endif %}
   {% if not open %}<p class="heckle-muted">This thread is locked.</p>
   {% elif need_login and not user %}<p class="heckle-muted" id="heckle-form"><a href="{{ login_url }}">Log in</a> to post.</p>
   {% else %}{% include "exedra/_form.html" %}{% endif %}
