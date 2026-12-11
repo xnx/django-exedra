@@ -2,6 +2,7 @@
 
 import pytest
 from django.core import mail
+from heckle import models as heckle_models
 from heckle.models import Comment
 
 from exedra.models import Category, Subscription, Thread
@@ -143,3 +144,28 @@ def test_the_admins_list_the_forum(admin_client, general):
     Thread.objects.create(category=general, title="Units")
     for path in ("category", "thread", "subscription"):
         assert admin_client.get(f"/admin/exedra/{path}/").status_code == 200
+
+
+@pytest.mark.skipif(
+    not hasattr(heckle_models, "Flag"), reason="reports need django-heckle 0.4"
+)
+def test_a_post_is_reported_from_its_thread(client, general, ada, babbage):
+    import re
+
+    from heckle.models import Flag
+
+    thread = Thread.objects.create(category=general, title="Units")
+    post = Comment.objects.create(
+        target=thread, name="ada", body="Rude.", status="approved", user=ada
+    )
+    thread.update_counts()
+    client.force_login(babbage)
+    page = client.get(thread.forum_url() + f"?report={post.pk}").content.decode()
+    assert "Report the comment by ada" in page
+    fields = dict(
+        re.findall(r'type="hidden" name="(comment|next)" value="([^"]*)"', page)
+    )
+    response = client.post("/comments/report/", fields | {"reason": "rude"})
+    assert response.url == f"{thread.forum_url()}?heckle=reported#comments"
+    assert "the moderators have been told" in client.get(response.url).content.decode()
+    assert Flag.objects.get().comment == post
