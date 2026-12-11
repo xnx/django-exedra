@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (11 December 2026)
+
+- Works with django-heckle 0.3 as well as 0.2 (which 0.1.0 required), so that posts can contain maths (`HECKLE_MATHS`).
+
 ## 0.1.0 (9 December 2026)
 
 The first release.

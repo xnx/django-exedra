@@ -216,7 +216,7 @@ wheels = [
 
 [[package]]
 name = "django-exedra"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "django" },
@@ -238,7 +238,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "django", specifier = ">=5.2" },
-    { name = "django-heckle", specifier = ">=0.2,<0.3" },
+    { name = "django-heckle", specifier = ">=0.2,<0.4" },
     { name = "wagtail", marker = "extra == 'wagtail'", specifier = ">=7.0" },
 ]
 provides-extras = ["wagtail"]
@@ -264,16 +264,16 @@ wheels = [
 
 [[package]]
 name = "django-heckle"
-version = "0.2.0"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
     { name = "markdown" },
     { name = "nh3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/05/e3/a47040c8ee2337366a5d8ffd688d26df89a985c7a9c0447841f469f64d09/django_heckle-0.2.0.tar.gz", hash = "sha256:af1e7e2884394aa12dd0dc1222eeb88d394b3db5120d689d6680cf14ecbe318d", size = 78833, upload-time = "2026-12-09T16:27:25.552Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0d/61/b19012ad37b0f8260e44fb2898b70378302a3f6dfe19398b6732296b2031/django_heckle-0.3.0.tar.gz", hash = "sha256:cf3d3aa983acbe1facd7102c7364b254ba8cf34bc58bbd0334760337f7ab6a30", size = 82375, upload-time = "2026-12-10T23:27:52.016Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a0/8f/8f2b37150dadbc6ae8b08bb562e9a11994701c7a8f1cf69185a8aee42895/django_heckle-0.2.0-py3-none-any.whl", hash = "sha256:921aa05381a955f8f77abb4978160f5af145e28159344826fee6748b986c4c05", size = 29313, upload-time = "2026-12-09T16:27:24.705Z" },
+    { url = "https://files.pythonhosted.org/packages/95/cb/7865c68e4fd6fd5e61cb2483648f4317c7be570e2baf1783b71b9b4cb2b3/django_heckle-0.3.0-py3-none-any.whl", hash = "sha256:bff627773116b8c21a8b10646a7456283bd01a97911fe8eaaa0cb67f9198deaa", size = 32265, upload-time = "2026-12-10T23:27:50.827Z" },
 ]
 
 [[package]]
